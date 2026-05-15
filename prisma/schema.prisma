@@ -16,4 +16,19 @@ model Video {
   upvotes      Int      @default(0)
   downvotes    Int      @default(0)
   createdAt    DateTime @default(now())
+
+  votes        Vote[]
+}
+
+model Vote {
+  id        String   @id @default(cuid())
+  videoId   String
+  cookieId  String
+  direction Int
+  createdAt DateTime @default(now())
+
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([videoId, cookieId])
+  @@index([cookieId])
 }

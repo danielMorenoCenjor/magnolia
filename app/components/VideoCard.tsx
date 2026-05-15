@@ -1,21 +1,27 @@
 import Image from "next/image";
+import { VoteButtons } from "./VoteButtons";
+import type { VoteDirection } from "@/app/actions/vote";
 
 type VideoCardProps = {
+  id: string;
   rank: number;
   title: string;
   channelTitle: string;
   thumbnailUrl: string;
   upvotes: number;
   downvotes: number;
+  myVote: VoteDirection | null;
 };
 
 export function VideoCard({
+  id,
   rank,
   title,
   channelTitle,
   thumbnailUrl,
   upvotes,
   downvotes,
+  myVote,
 }: VideoCardProps) {
   const score = upvotes - downvotes;
 
@@ -47,15 +53,13 @@ export function VideoCard({
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-sm">
-          <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
-            <span aria-hidden>👍</span>
-            <span className="tabular-nums">{upvotes}</span>
-          </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-rose-600 dark:text-rose-400">
-            <span aria-hidden>👎</span>
-            <span className="tabular-nums">{downvotes}</span>
-          </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <VoteButtons
+            videoId={id}
+            upvotes={upvotes}
+            downvotes={downvotes}
+            myVote={myVote}
+          />
           <span className="ml-auto rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             Score: <span className="tabular-nums">{score}</span>
           </span>
